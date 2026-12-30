@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.jpg" alt="nc-playground" width="220" />
+</p>
+
 # Browser playground
 
 Build from the repository root. Regenerate the checked-in WebAssembly asset after
