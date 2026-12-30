@@ -30,7 +30,7 @@ node test.cjs
 
 `check.rs` references compiler modules via relative `#[path = "../src/..."]`
 and `../runtime/nc_rt.h`, so it must be compiled from a sibling checkout of
-`nomancry-inprod/nomancry` (currently `v4.4.0`) with this repository linked or
+`nomancry-inprod/nomancry` (currently `v0.0.41`) with this repository linked or
 copied at `<nomancry>/playground`.
 
 ```sh

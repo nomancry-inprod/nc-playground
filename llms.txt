@@ -5,7 +5,7 @@
 ## Overview
 
 - Interactive browser UI (`index.html`) for checking and running a subset of NC via WebAssembly.
-- `check.rs` and `run.rs` integrate with `nomancry-inprod/nomancry` (`v4.4.0`) lexer, parser, monomorphizer, and checker.
+- `check.rs` and `run.rs` integrate with `nomancry-inprod/nomancry` (`v0.0.41`) lexer, parser, monomorphizer, and checker.
 - Smoke test suite: `node test.cjs`.
 
 ## Links
