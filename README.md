@@ -2,20 +2,46 @@
   <img src="assets/logo.jpg" alt="nc-playground" width="220" />
 </p>
 
-# Browser playground
+# nc-playground
 
-Build from the repository root. Regenerate the checked-in WebAssembly asset after
-changes to the compiler front end or the interpreter. GitHub Pages serves it
-directly from `docs/assets`.
+Browser playground for Nomancry (`nc`). Check and Run both use Nomancry's lexer,
+parser, monomorphizer, and checker. Run interprets a subset of the checked AST
+in a fresh Web Worker with console output only and no host imports linked.
+
+## Limits
+
+- 16 KiB each for source and output
+- 32 MiB WebAssembly memory
+- 50,000 expression evaluations
+- 64 call frames
+- 10 second worker timeout
+
+Use the `nc` CLI (`nomancry-inprod/nomancry`) for native C99 builds.
+
+## Testing
+
+Run the local WASM smoke test from this repository root:
+
+```sh
+node test.cjs
+```
+
+## Rebuilding `check.wasm`
+
+`check.rs` references compiler modules via relative `#[path = "../src/..."]`
+and `../runtime/nc_rt.h`, so it must be compiled from a sibling checkout of
+`nomancry-inprod/nomancry` (currently `v4.4.0`) with this repository linked or
+copied at `<nomancry>/playground`.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-CARGO_PKG_VERSION=4.0.0 rustc --edition 2021 --crate-type cdylib --target wasm32-unknown-unknown -C opt-level=z -C panic=abort -C strip=symbols -C link-arg=--max-memory=33554432 playground/check.rs -o docs/assets/check.wasm
+NC_VER="$(awk -F'"' '/^version =/{print $2; exit}' Cargo.toml)"
+CARGO_PKG_VERSION="$NC_VER" rustc --edition 2021 --crate-type cdylib \
+  --target wasm32-unknown-unknown -C opt-level=z -C panic=abort \
+  -C strip=symbols -C link-arg=--max-memory=33554432 \
+  playground/check.rs -o playground/check.wasm
 node playground/test.cjs
 ```
 
-Check and Run both use Nomancry's lexer, parser, monomorphizer and checker.
-Run interprets a subset of the checked AST in a fresh worker. Only console
-output is available. No host imports are linked. Limits are 16 KiB each for
-source and output, 32 MiB of WebAssembly memory, 50,000 expression evaluations,
-64 call frames and a 10 second worker timeout. Use the CLI for native C99 builds.
+Keep `check.rs` and `run.rs` in sync with `nomancry/src` when compiler
+internals change.
